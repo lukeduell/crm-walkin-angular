@@ -1,0 +1,19 @@
+<div class="todo-layout">
+  <div class="todo-toolbar">
+    <button (click)="addTask()" class="ag-btn ag-btn-primary">Add Task</button>
+  </div>
+  <ag-grid-angular
+    class="ag-theme-alpine todo-grid"
+    [columnDefs]="todoColumnDefs"
+    [rowData]="todoRowData"
+    [defaultColDef]="defaultColDef"
+    [context]="gridContext"
+    [stopEditingWhenCellsLoseFocus]="true"
+    (cellValueChanged)="onCellValueChanged($event)"
+    [rowSelection]="'single'"
+    style="width: 100%; height: 100%; min-height: 400px;"
+  ></ag-grid-angular>
+  <div class="todo-actions">
+    <button *ngIf="gridApi?.getSelectedRows()?.length" (click)="deleteTask(gridApi.getSelectedRows()[0].id)" class="ag-btn ag-btn-danger">Delete Selected</button>
+  </div>
+</div>

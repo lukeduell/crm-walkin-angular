@@ -1,0 +1,50 @@
+<div class="form-container">
+  <h2>Edit Entry</h2>
+  <form [formGroup]="editForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>Name</label>
+      <input formControlName="firstandlast" />
+      <div *ngIf="editForm.get('firstandlast')?.invalid && editForm.get('firstandlast')?.touched" class="error">
+        <small>Name is required.</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Phone</label>
+      <input formControlName="phonenum" />
+      <div *ngIf="editForm.get('phonenum')?.invalid && editForm.get('phonenum')?.touched" class="error">
+        <small>Phone number is required.</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Arrived</label>
+      <input formControlName="date" type="date" />
+      <div *ngIf="editForm.get('date')?.invalid && editForm.get('date')?.touched" class="error">
+        <small>Date is required.</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Status</label>
+      <input formControlName="status" />
+      <div *ngIf="editForm.get('status')?.invalid && editForm.get('status')?.touched" class="error">
+        <small>Status is required.</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Line</label>
+      <input formControlName="line" />
+      <div *ngIf="editForm.get('line')?.invalid && editForm.get('line')?.touched" class="error">
+        <small>Line is required.</small>
+      </div>
+    </div>
+
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+    <button type="submit" [disabled]="editForm.invalid">Save</button>
+    <button type="button" (click)="onDelete()" class="delete-btn">Delete</button>
+    <button type="button" (click)="router.navigate(['/entries'])">Cancel</button>
+  </form>
+</div>

@@ -1,0 +1,96 @@
+<div class="bk-layout">
+  <div class="bk-entries">
+    <ag-grid-angular
+      class="ag-theme-alpine bk-entries-grid"
+      [columnDefs]="entryColumnDefs"
+      [rowData]="entryRowData"
+      [defaultColDef]="defaultColDef"
+      [gridOptions]="gridOptions"
+      [rowSelection]="'single'"
+      
+      [suppressRowClickSelection]="true"
+      [suppressMovableColumns]="true"
+      [suppressMenuHide]="true"
+      [suppressContextMenu]="true"
+      [suppressDragLeaveHidesColumns]="true"
+      [suppressFieldDotNotation]="true"
+      [suppressRowHoverHighlight]="true"
+      [suppressClickEdit]="true"
+      [suppressColumnVirtualisation]="true"
+      [suppressHorizontalScroll]="true"
+      [suppressNoRowsOverlay]="true"
+      [suppressPaginationPanel]="true"
+      [suppressAggFuncInHeader]="true"
+      [suppressCopyRowsToClipboard]="true"
+      [suppressClipboardPaste]="true"
+      [suppressExcelExport]="true"
+      [suppressCsvExport]="true"
+      [suppressMultiRangeSelection]="true"
+      [suppressRowTransform]="true"
+      [suppressScrollOnNewData]="true"
+      [suppressTouch]="true"
+      [suppressRowDeselection]="true"
+      [suppressAutoSize]="true"
+      [suppressColumnMoveAnimation]="true"
+      [suppressCellFocus]="true"
+      style="width: 100%; height: 100%; min-height: 400px;"
+    ></ag-grid-angular>
+  </div>
+  <div class="bk-todos">
+    <ag-grid-angular
+      class="ag-theme-alpine bk-todos-grid"
+      [columnDefs]="[{ field: 'text', headerName: 'Task', minWidth: 200, flex: 1 }]"
+      [rowData]="todoRowData"
+      [defaultColDef]="{ resizable: true, sortable: true, filter: true }"
+      [suppressRowClickSelection]="true"
+      style="width: 100%; height: 100%; min-height: 400px;"
+    ></ag-grid-angular>
+  </div>
+</div>
+  <div class="bk-layout">
+    <div class="bk-entries" style="flex: 2 1 0; min-width: 0;">
+      <ag-grid-angular
+        class="ag-theme-alpine bk-entries-grid"
+        [columnDefs]="entryColumnDefs"
+        [rowData]="entryRowData"
+        [defaultColDef]="defaultColDef"
+        [rowSelection]="'single'"
+        [suppressRowClickSelection]="true"
+        [suppressMovableColumns]="true"
+        [suppressMenuHide]="true"
+        [suppressContextMenu]="true"
+        [suppressDragLeaveHidesColumns]="true"
+        [suppressFieldDotNotation]="true"
+        [suppressRowHoverHighlight]="true"
+        [suppressClickEdit]="true"
+        [suppressColumnVirtualisation]="true"
+        [suppressHorizontalScroll]="true"
+        [suppressNoRowsOverlay]="true"
+        [suppressPaginationPanel]="true"
+        [suppressAggFuncInHeader]="true"
+        [suppressCopyRowsToClipboard]="true"
+        [suppressClipboardPaste]="true"
+        [suppressExcelExport]="true"
+        [suppressCsvExport]="true"
+        [suppressMultiRangeSelection]="true"
+        [suppressRowTransform]="true"
+        [suppressScrollOnNewData]="true"
+        [suppressTouch]="true"
+        [suppressRowDeselection]="true"
+        [suppressAutoSize]="true"
+        [suppressColumnMoveAnimation]="true"
+        [suppressCellFocus]="true"
+        style="width: 100%; height: 100%; min-height: 300px;"
+      ></ag-grid-angular>
+    </div>
+    <div class="bk-todos" style="flex: 1 1 0; min-width: 0;">
+      <ag-grid-angular
+        class="ag-theme-alpine bk-todos-grid"
+        [columnDefs]="[{ field: 'text', headerName: 'Task', minWidth: 200, flex: 1 }]"
+        [rowData]="todoRowData"
+        [defaultColDef]="{ resizable: true, sortable: true, filter: true }"
+        [suppressRowClickSelection]="true"
+        style="width: 100%; height: 100%; min-height: 200px;"
+      ></ag-grid-angular>
+    </div>
+  </div>

@@ -1,0 +1,48 @@
+<div class="form-container">
+  <h2>Add Entry</h2>
+  <form [formGroup]="addForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label>Name</label>
+      <input formControlName="firstandlast" placeholder="First and Last" />
+      <div *ngIf="addForm.get('firstandlast')?.invalid && addForm.get('firstandlast')?.touched" class="error">
+        <small>Name is required.</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Phone</label>
+      <input formControlName="phonenum" placeholder="Phone Number" />
+      <div *ngIf="addForm.get('phonenum')?.invalid && addForm.get('phonenum')?.touched" class="error">
+        <small>Phone number is required.</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Arrived</label>
+      <input formControlName="date" type="date" />
+      <div *ngIf="addForm.get('date')?.invalid && addForm.get('date')?.touched" class="error">
+        <small>Date is required.</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Status</label>
+      <input formControlName="status" placeholder="Status" />
+      <div *ngIf="addForm.get('status')?.invalid && addForm.get('status')?.touched" class="error">
+        <small>Status is required.</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Line</label>
+      <input formControlName="line" placeholder="Line" />
+      <div *ngIf="addForm.get('line')?.invalid && addForm.get('line')?.touched" class="error">
+        <small>Line is required.</small>
+      </div>
+    </div>
+
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+    <button type="submit" [disabled]="addForm.invalid">Add</button>
+  </form>
+</div>

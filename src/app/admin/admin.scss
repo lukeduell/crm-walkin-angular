@@ -1,0 +1,40 @@
+.admin-layout {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+}
+.admin-sidebar {
+  width: 220px;
+  background: linear-gradient(180deg, #1976d2 0%, #2196f3 100%);
+  color: #fff;
+  padding: 2rem 1rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 8px rgba(25, 118, 210, 0.08);
+}
+.admin-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.admin-sidebar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.1rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 4px;
+  transition: background 0.18s, color 0.18s;
+}
+.admin-sidebar a.active,
+.admin-sidebar a:hover {
+  background: #fffde7;
+  color: #1976d2;
+}
+.admin-content {
+  flex: 1 1 auto;
+  padding: 2rem;
+  min-width: 0;
+  background: #f7fafd;
+  overflow-y: auto;
+}
